@@ -1,0 +1,138 @@
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Page Background and Font */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Main Container Styling */
+.container {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+}
+
+h1 {
+    color: #333333;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #666666;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Sudoku Grid Styling */
+.grid {
+    display: grid;
+    /* 9 columns, each taking an equal fraction of the space */
+    grid-template-columns: repeat(9, 1fr);
+    gap: 0; /* We will use borders instead of gap to make it look like a classic board */
+    margin: 0 auto 20px auto;
+    width: 100%;
+    max-width: 360px;
+    border: 3px solid #333; /* Thick outer border */
+}
+
+/* Individual Cell Styling */
+.cell {
+    width: 100%;
+    aspect-ratio: 1; /* Keep cells square */
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    border: 1px solid #ccc; /* Thin inner borders */
+    outline: none;
+    color: #333;
+    /* Remove default styling for input type="number" */
+    -moz-appearance: textfield;
+}
+
+/* Highlight the 3x3 subgrids with thicker borders */
+.cell:nth-child(3n) {
+    border-right: 3px solid #333;
+}
+.cell:nth-child(n+19):nth-child(-n+27),
+.cell:nth-child(n+46):nth-child(-n+54) {
+    border-bottom: 3px solid #333;
+}
+
+/* Remove up/down arrows from number input */
+.cell::-webkit-outer-spin-button,
+.cell::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Highlight user-provided vs algorithm-provided numbers */
+.cell.solved {
+    color: #007bff; /* Blue color for numbers filled by the solver */
+    background-color: #e6f2ff;
+}
+.cell.error {
+    background-color: #ffcccc; /* Red background for invalid inputs */
+}
+
+/* Buttons Styling */
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#solve-btn {
+    background-color: #28a745;
+    color: white;
+}
+#solve-btn:hover {
+    background-color: #218838;
+}
+
+#reset-btn {
+    background-color: #dc3545;
+    color: white;
+}
+#reset-btn:hover {
+    background-color: #c82333;
+}
+
+/* Message Area Styling */
+.message {
+    font-size: 16px;
+    font-weight: bold;
+    min-height: 24px;
+}
+.message.success {
+    color: #28a745;
+}
+.message.error {
+    color: #dc3545;
+}
